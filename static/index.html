@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FineTuneLab — LLM Fine-Tuning</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <div class="logo">🧪 FineTuneLab</div>
+            <p class="tagline">Fine-tune domain-specific LLMs with LoRA</p>
+        </header>
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('train',this)">🔧 Train</button>
+            <button class="tab" onclick="switchTab('eval',this)">📊 Evaluate</button>
+            <button class="tab" onclick="switchTab('history',this)">📜 History</button>
+        </div>
+        <div class="tab-content" id="tab-train">
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Dataset</h3>
+                    <div id="datasetInfo">Loading...</div>
+                </div>
+                <div class="card">
+                    <h3>LoRA Configuration</h3>
+                    <div class="field"><label>Epochs</label><input type="number" id="epochs" value="3" min="1" max="10"></div>
+                    <div class="field"><label>Learning Rate</label><input type="number" id="lr" value="0.0002" step="0.0001"></div>
+                    <div class="field"><label>LoRA Rank</label><input type="number" id="rank" value="8" min="2" max="64"></div>
+                    <div class="field"><label>LoRA Alpha</label><input type="number" id="alpha" value="16" min="4" max="128"></div>
+                    <div class="field"><label>Batch Size</label><input type="number" id="batchSize" value="4" min="1" max="16"></div>
+                    <button class="btn" id="trainBtn" onclick="startTraining()">▶ Start Training</button>
+                </div>
+            </div>
+            <div class="card hidden" id="trainResults">
+                <h3>Training Results</h3>
+                <div class="grid-3" id="trainMetrics"></div>
+                <div class="loss-chart"><canvas id="lossCanvas" width="780" height="200"></canvas></div>
+                <div id="epochTable"></div>
+            </div>
+        </div>
+        <div class="tab-content hidden" id="tab-eval">
+            <div class="card">
+                <h3>Compare: Base vs Fine-Tuned</h3>
+                <div class="field"><label>Question</label><input type="text" id="evalQ" placeholder="Ask a domain question..."></div>
+                <button class="btn" onclick="evaluate()">Compare Models</button>
+            </div>
+            <div class="grid-2 hidden" id="evalResults">
+                <div class="card"><h3>🔵 Base Model</h3><div id="baseOutput" class="model-output"></div></div>
+                <div class="card"><h3>🟢 Fine-Tuned (LoRA)</h3><div id="ftOutput" class="model-output"></div></div>
+            </div>
+        </div>
+        <div class="tab-content hidden" id="tab-history">
+            <div class="card"><h3>Training Runs</h3><div id="historyList"></div></div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+</html>
